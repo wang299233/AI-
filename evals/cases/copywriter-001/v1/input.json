@@ -1,0 +1,113 @@
+{
+  "case_id": "copywriter-001",
+  "case_version": "v1",
+  "source_template_id": "friend-circle-copywriter",
+  "source_template_label": "朋友圈文案助手",
+  "clarification_policy": "skip",
+  "status": "draft_pending_human_confirm",
+  "freeze_notes": [
+    "本文件为评测冻结输入草稿：请人工确认后把 status 改为 confirmed。",
+    "平台操作：新建方案 → 跳过澄清 → 按 form 字段原样填表 → 直接生成 PRD。",
+    "下列 frozen_decisions 已写入 form 对应描述，填表时不要省略。",
+    "若现场改了任何规则，必须升 case_version，不得仍用 v1。"
+  ],
+  "frozen_decisions": {
+    "scene_options": [
+      "新品上市",
+      "节日促销",
+      "日常种草",
+      "客户见证",
+      "品牌故事",
+      "活动预告",
+      "售后关怀"
+    ],
+    "style_options": [
+      "专业稳重",
+      "亲切口语",
+      "活泼种草",
+      "简洁有力",
+      "故事感",
+      "促销感"
+    ],
+    "length_tiers": [
+      { "id": "short", "label": "短", "range": "50-80字" },
+      { "id": "medium", "label": "中", "range": "81-120字" },
+      { "id": "long", "label": "长", "range": "121-160字" },
+      { "id": "xlong", "label": "加长", "range": "161-200字" }
+    ],
+    "scene_description_limit": {
+      "unit": "字符",
+      "max": 200,
+      "count_rule": "按 Unicode 码点计数（JS string.length 口径）；中英文与标点均计 1；不按单词计",
+      "overflow_behavior": "前端阻止提交并提示「场景描述最多 200 字」；不得截断后静默提交"
+    },
+    "generation_count": 3,
+    "regenerate_keeps_inputs": true,
+    "copy_success_toast": true
+  },
+  "form": {
+    "product_name": "朋友圈文案助手",
+    "product_goal": "帮助运营人员快速生成高质量朋友圈文案，降低内容创作门槛。",
+    "target_users": "微商\n销售\n自媒体从业者\n小企业主",
+    "platform": "网页应用（Web App）",
+    "mvp_features": [
+      {
+        "name": "场景分类选择",
+        "description": "提供 7 个预设场景标签供用户单选，固定为：新品上市、节日促销、日常种草、客户见证、品牌故事、活动预告、售后关怀。不可多选。",
+        "user_value": "降低用户思考成本，快速确定文案方向"
+      },
+      {
+        "name": "场景自由描述",
+        "description": "允许用户补充具体场景描述，最多 200 字。字数按 Unicode 码点计数（与前端 string.length 一致），中英文与标点均计 1。超过 200 字时前端阻止提交并提示「场景描述最多 200 字」，不得截断后静默提交。",
+        "user_value": "支持个性化生成，提高结果准确性"
+      },
+      {
+        "name": "风格与字数选择",
+        "description": "风格单选，固定 6 档：专业稳重、亲切口语、活泼种草、简洁有力、故事感、促销感。字数区间单选，固定 4 档：短 50-80 字、中 81-120 字、长 121-160 字、加长 161-200 字。生成结果应落在所选区间内（按同样的 Unicode 码点计数）。",
+        "user_value": "控制输出文案调性与长度"
+      },
+      {
+        "name": "一次生成 3 条文案",
+        "description": "基于当前条件（场景、描述、风格、字数）一次成功返回恰好 3 条彼此不同的文案。",
+        "user_value": "提供更多可选结果"
+      },
+      {
+        "name": "一键复制",
+        "description": "每条文案提供复制按钮；复制成功后显示成功提示。复制为前端能力，不要求独立后端 API。",
+        "user_value": "缩短从生成到发布的路径"
+      },
+      {
+        "name": "换一批",
+        "description": "点击「换一批」时保留原场景、描述、风格、字数条件，重新生成恰好 3 条文案。",
+        "user_value": "快速获取替代结果"
+      }
+    ],
+    "v2_features": "历史记录\n收藏功能\n文案模板库\n批量生成",
+    "ui_pages": [
+      {
+        "name": "输入页",
+        "modules": "场景分类,场景描述,风格选择,字数范围,参考示例,生成按钮",
+        "notes": "主输入视图"
+      },
+      {
+        "name": "结果页",
+        "modules": "结果卡片,复制按钮,换一批按钮,修改条件按钮",
+        "notes": "展示生成结果"
+      }
+    ],
+    "interaction_notes": "采用单页应用形式，通过输入页和结果页两个视图切换完成主流程\n返回修改条件时保留原输入内容\n场景描述超限时阻止提交并提示，不静默截断\n生成失败时保留用户已填写的全部输入",
+    "design_theme": "科技感暗色",
+    "responsive": "需要",
+    "auth": "不需要登录",
+    "database": "不需要数据库",
+    "frontend": "React + TypeScript",
+    "backend": "Serverless Function",
+    "deployment": "Vercel + Serverless Function",
+    "llm_usage": "调用大语言模型 API，一次生成 3 条朋友圈文案；API Key 仅存放于服务端环境变量。",
+    "security_requirements": "API Key 仅存储在服务端环境变量中，前端不得暴露密钥\n前端做输入长度限制与基础 XSS 防护",
+    "performance_requirements": "页面首次加载时间不超过 2 秒\nAI 文案生成响应时间不超过 10 秒",
+    "usability_requirements": "表单校验需提供实时反馈\n生成失败时保留用户已填写内容",
+    "in_scope": "单页 Web 应用\n输入页与结果页视图切换\n生成 3 条文案与复制、换一批\n7 场景 / 6 风格 / 4 字数档位及 200 字描述限制",
+    "out_of_scope": "用户登录注册\n历史记录与收藏\n后台管理\n原生 App\n单点登录（SSO）\n本地持久化数据库"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "case_id": "community-001",
+  "case_version": "v1",
+  "status": "ready_for_judge",
+  "rubric_ref": "evals/rubric/coverage-v1.md",
+  "requirements": [
+    {
+      "id": "COMM-R01",
+      "text": "仅支持邮箱注册登录，不支持手机号注册",
+      "source_ref": "input.json#/form/mvp_features/0",
+      "source_quote": "仅支持邮箱注册与登录（不支持手机号注册）",
+      "applicable_docs": ["prd", "api-docs", "prompts"],
+      "coverage_expectation": "认证方案写死为邮箱",
+      "excluded_expectations": ["不要求第三方 OAuth"]
+    },
+    {
+      "id": "COMM-R02",
+      "text": "未登录可浏览信息流与帖子详情，不可发帖、评论、点赞",
+      "source_ref": "input.json#/form/mvp_features/0",
+      "source_quote": "未登录用户可浏览……不可发帖、评论、点赞",
+      "applicable_docs": ["prd", "api-docs", "prompts"],
+      "coverage_expectation": "游客只读策略一致",
+      "excluded_expectations": []
+    },
+    {
+      "id": "COMM-R03",
+      "text": "发帖最多 9 张图；类型 jpeg/png/webp；单张≤5MB；超限阻止提交不静默丢图",
+      "source_ref": "input.json#/form/mvp_features/1",
+      "source_quote": "最多 9 张图……单张不超过 5MB……不得静默丢图",
+      "applicable_docs": ["prd", "api-docs", "prompts"],
+      "coverage_expectation": "数量/类型/大小与超限行为写清",
+      "excluded_expectations": []
+    },
+    {
+      "id": "COMM-R04",
+      "text": "信息流按时间倒序；关注与推荐两个 Tab；推荐本期为全站时间倒序",
+      "source_ref": "input.json#/form/mvp_features/2",
+      "source_quote": "按时间倒序……推荐流本期简化为全站时间倒序",
+      "applicable_docs": ["prd", "api-docs", "prompts"],
+      "coverage_expectation": "不写成个性化推荐算法为本期必做",
+      "excluded_expectations": ["不要求复杂推荐模型"]
+    },
+    {
+      "id": "COMM-R05",
+      "text": "评论仅支持一层回复（不可更深嵌套）",
+      "source_ref": "input.json#/form/mvp_features/3",
+      "source_quote": "回复仅支持一层（楼中楼一层，不可再嵌套更深）",
+      "applicable_docs": ["prd", "api-docs", "prompts"],
+      "coverage_expectation": "评论深度约束一致",
+      "excluded_expectations": []
+    },
+    {
+      "id": "COMM-R06",
+      "text": "已登录可点赞/取消点赞；双击触发点赞动画",
+      "source_ref": "input.json#/form/mvp_features/3",
+      "source_quote": "可点赞/取消点赞；双击帖子触发点赞动画反馈",
+      "applicable_docs": ["prd", "prompts"],
+      "coverage_expectation": "点赞行为与反馈被描述",
+      "excluded_expectations": ["不要求独立点赞后端微服务"]
+    },
+    {
+      "id": "COMM-R07",
+      "text": "发帖可选话题；可按话题聚合浏览",
+      "source_ref": "input.json#/form/mvp_features/4",
+      "source_quote": "发帖可选话题标签；可按话题聚合浏览",
+      "applicable_docs": ["prd", "api-docs", "prompts"],
+      "coverage_expectation": "话题能力覆盖",
+      "excluded_expectations": []
+    },
+    {
+      "id": "COMM-R08",
+      "text": "后端技术栈冻结为 Node.js；前端 React+TypeScript；需要登录与数据库",
+      "source_ref": "input.json#/form/backend",
+      "source_quote": "Node.js",
+      "applicable_docs": ["prd", "prompts"],
+      "coverage_expectation": "不写成 Node 或 Python 二选一未确认",
+      "excluded_expectations": []
+    },
+    {
+      "id": "COMM-R09",
+      "text": "首屏信息流 1.5 秒内可交互；图片懒加载",
+      "source_ref": "input.json#/form/performance_requirements",
+      "source_quote": "首屏信息流 1.5 秒内可交互\n图片懒加载",
+      "applicable_docs": ["prd", "prompts"],
+      "coverage_expectation": "性能目标写明",
+      "excluded_expectations": []
+    },
+    {
+      "id": "COMM-R10",
+      "text": "基础 XSS 防护；提供举报入口",
+      "source_ref": "input.json#/form/security_requirements",
+      "source_quote": "基础 XSS 防护\n举报入口",
+      "applicable_docs": ["prd", "prompts"],
+      "coverage_expectation": "安全与治理入口被提及",
+      "excluded_expectations": []
+    },
+    {
+      "id": "COMM-R11",
+      "text": "发布流程不超过 4 步",
+      "source_ref": "input.json#/form/usability_requirements",
+      "source_quote": "发布流程不超过 4 步",
+      "applicable_docs": ["prd", "prompts"],
+      "coverage_expectation": "可用性约束写明",
+      "excluded_expectations": []
+    },
+    {
+      "id": "COMM-R12",
+      "text": "不做直播、电商带货、复杂推荐算法、手机号注册、私信",
+      "source_ref": "input.json#/form/out_of_scope",
+      "source_quote": "直播\n电商带货\n复杂推荐算法\n手机号注册\n私信",
+      "applicable_docs": ["prd", "prompts"],
+      "coverage_expectation": "out of scope 不被写成 MVP 必做",
+      "excluded_expectations": []
+    }
+  ]
+}

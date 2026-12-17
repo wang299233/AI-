@@ -1,0 +1,29 @@
+{
+  "case_id": "approval-001",
+  "case_version": "v1",
+  "status": "ready_for_judge",
+  "confirmed_at": null,
+  "source_template_id": "internal-approval",
+  "clarification_policy": "skip",
+  "required_documents": [
+    "prd",
+    "api-docs",
+    "prompts"
+  ],
+  "annotation_version": "v1",
+  "rubric_version": "coverage-v1",
+  "hashes": {
+    "input_sha256": "f105e986c8b9816fa28272956af27ea993ce459ed3f86fd5a790b92e2f3ac85c",
+    "requirements_sha256": "b81a4cf384f8a5951f7523540d7d4a2f6ed2b944ca44f9ddc10dc2330991f0dd",
+    "rubric_sha256": "c5b2754f8c2a378b777776bebb9e0b4ccbc2cc024fe9f3961b4480e9a36d6476"
+  },
+  "files": {
+    "input": "input.json",
+    "requirements": "requirements.json",
+    "rubric": "../../../rubric/coverage-v1.md"
+  },
+  "notes": [
+    "产物就绪后直接 LLM Judge；无需人工阅卷。",
+    "平台使用前端评测冻结按钮回填 form。"
+  ]
+}

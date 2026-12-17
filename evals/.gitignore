@@ -1,0 +1,6 @@
+artifacts/
+reviews/
+reports/
+uploads/
+*.env
+*.key

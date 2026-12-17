@@ -1,0 +1,65 @@
+# Local credentials and personal configuration
+.env
+.env.*
+*.env
+!.env.example
+!.env.*.example
+*.key
+*.pem
+*.pfx
+*.p12
+.npmrc
+.pypirc
+*.local
+.idea/
+.vscode/
+.run/
+*.iml
+
+# Python environments and caches
+.venv/
+.venv-*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+*.egg-info/
+*.whl
+
+# JavaScript dependencies and build output
+node_modules/
+dist/
+.vite/
+coverage/
+*.tsbuildinfo
+
+# Sessions, conversations, test artifacts and runtime output
+/backend/data/
+/evals/artifacts/
+/evals/reviews/
+/evals/reports/
+/evals/uploads/
+*.sqlite*
+*.db
+*.db-*
+logs/
+*.log
+*.log.*
+*.pid
+
+# OS and editor temporary files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+tmp/
+temp/

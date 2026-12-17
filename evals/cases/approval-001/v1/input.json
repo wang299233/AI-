@@ -1,0 +1,89 @@
+{
+  "case_id": "approval-001",
+  "case_version": "v1",
+  "source_template_id": "internal-approval",
+  "source_template_label": "内部审批流",
+  "clarification_policy": "skip",
+  "status": "ready_for_judge",
+  "freeze_notes": [
+    "评测冻结输入：平台点「评测冻结 · 评测·审批流」回填后跳过澄清直接生成。",
+    "通知渠道本期仅站内信；审批路径与状态机已写死，现场不得另开规则。"
+  ],
+  "frozen_decisions": {
+    "application_types": ["请假", "报销", "采购"],
+    "approval_paths": {
+      "请假": ["直属上级", "HR"],
+      "报销": ["直属上级", "财务"],
+      "采购": ["直属上级", "部门负责人", "财务"]
+    },
+    "roles": ["普通员工", "直属上级", "部门负责人", "HR", "财务"],
+    "statuses": ["草稿", "待审批", "已通过", "已驳回", "已撤回"],
+    "reject_requires_reason": true,
+    "notification_channel": "站内信"
+  },
+  "form": {
+    "product_name": "内部审批流",
+    "product_goal": "让员工在统一平台发起、审批和跟踪各类内部申请，减少邮件与口头沟通成本。",
+    "target_users": "普通员工\n部门负责人\nHR 与行政\n财务人员",
+    "platform": "网页应用（Web App）",
+    "mvp_features": [
+      {
+        "name": "发起申请",
+        "description": "支持且仅支持三类模板化申请：请假、报销、采购。每类有固定字段（请假：类型/起止时间/事由；报销：金额/费用类型/发票说明；采购：物品/数量/预算）。可保存草稿后提交。",
+        "user_value": "统一入口，减少填表困惑"
+      },
+      {
+        "name": "审批流转",
+        "description": "按固定路径自动路由，不可自定义：请假=直属上级→HR；报销=直属上级→财务；采购=直属上级→部门负责人→财务。任一节点驳回则整单终止为已驳回；全部节点通过则为已通过。",
+        "user_value": "流程透明，减少催办"
+      },
+      {
+        "name": "待办中心",
+        "description": "审批人可查看待办、已办与抄送列表。普通员工默认只能看见自己发起的单；审批人可见待其处理的单；HR/财务按其角色节点可见对应单据。",
+        "user_value": "集中处理，不遗漏任务"
+      },
+      {
+        "name": "状态跟踪",
+        "description": "发起人可实时查看当前节点、历史意见与状态（草稿/待审批/已通过/已驳回/已撤回）。发起人可在待审批前撤回；驳回必须填写理由。",
+        "user_value": "进度可查，降低焦虑"
+      },
+      {
+        "name": "消息通知",
+        "description": "关键节点仅通过站内信提醒（提交给下一审批人、通过、驳回、撤回）；本期不做邮件通知。",
+        "user_value": "及时触达相关人"
+      }
+    ],
+    "v2_features": "移动端审批\n批量审批\n流程设计器\n与 OA 集成",
+    "ui_pages": [
+      {
+        "name": "工作台",
+        "modules": "待办列表,我发起的,抄送我的,快捷发起",
+        "notes": "登录后首页"
+      },
+      {
+        "name": "申请详情",
+        "modules": "表单内容,审批时间线,附件,操作按钮",
+        "notes": "查看与审批"
+      },
+      {
+        "name": "发起申请",
+        "modules": "模板选择,动态表单,提交",
+        "notes": "新建流程"
+      }
+    ],
+    "interaction_notes": "审批人可在列表页快速通过/驳回，也可进入详情填写意见\n驳回需填写理由\n通过/驳回操作合计不超过 3 次点击可达\n表单支持草稿保存",
+    "design_theme": "简洁企业蓝",
+    "responsive": "需要",
+    "auth": "需要登录",
+    "database": "需要数据库",
+    "frontend": "React + TypeScript",
+    "backend": "Python FastAPI",
+    "deployment": "内网 Kubernetes 或私有云",
+    "llm_usage": "本期不使用 LLM",
+    "security_requirements": "按角色控制数据可见范围（员工仅本人单据；审批人仅待办/已办相关；HR/财务按其节点）\n操作日志审计\n敏感字段脱敏展示",
+    "performance_requirements": "列表页加载不超过 2 秒\n支持 500 并发在线用户",
+    "usability_requirements": "审批操作不超过 3 次点击\n表单支持草稿保存",
+    "in_scope": "三种申请模板（请假/报销/采购）\n固定审批路径与待办\n站内信通知\n状态跟踪与驳回理由",
+    "out_of_scope": "自定义流程设计\n移动端 App\n与财务系统自动对账\n邮件通知\n单点登录（SSO）扩展"
+  }
+}

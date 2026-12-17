@@ -1,0 +1,116 @@
+{
+  "case_id": "approval-001",
+  "case_version": "v1",
+  "status": "ready_for_judge",
+  "rubric_ref": "evals/rubric/coverage-v1.md",
+  "requirements": [
+    {
+      "id": "APPR-R01",
+      "text": "仅支持请假、报销、采购三类申请模板，并具备对应固定字段",
+      "source_ref": "input.json#/form/mvp_features/0",
+      "source_quote": "支持且仅支持三类模板化申请：请假、报销、采购",
+      "applicable_docs": ["prd", "api-docs", "prompts"],
+      "coverage_expectation": "三份文档表达三类模板及关键字段；不扩展为任意自定义表单",
+      "excluded_expectations": ["不要求与外部假勤系统打通"]
+    },
+    {
+      "id": "APPR-R02",
+      "text": "审批路径固定：请假=直属上级→HR；报销=直属上级→财务；采购=直属上级→部门负责人→财务",
+      "source_ref": "input.json#/form/mvp_features/1",
+      "source_quote": "请假=直属上级→HR；报销=直属上级→财务；采购=直属上级→部门负责人→财务",
+      "applicable_docs": ["prd", "api-docs", "prompts"],
+      "coverage_expectation": "路径写清且标明不可自定义",
+      "excluded_expectations": ["不要求流程设计器"]
+    },
+    {
+      "id": "APPR-R03",
+      "text": "驳回必须填写理由；任一节点驳回则整单为已驳回",
+      "source_ref": "input.json#/form/mvp_features/3",
+      "source_quote": "驳回必须填写理由",
+      "applicable_docs": ["prd", "api-docs", "prompts"],
+      "coverage_expectation": "交互与接口均要求驳回理由；状态流转正确",
+      "excluded_expectations": []
+    },
+    {
+      "id": "APPR-R04",
+      "text": "状态包含草稿、待审批、已通过、已驳回、已撤回；发起人可在待审批前撤回",
+      "source_ref": "input.json#/frozen_decisions/statuses",
+      "source_quote": "草稿、待审批、已通过、已驳回、已撤回",
+      "applicable_docs": ["prd", "api-docs", "prompts"],
+      "coverage_expectation": "状态机与可执行操作一致",
+      "excluded_expectations": []
+    },
+    {
+      "id": "APPR-R05",
+      "text": "待办中心提供待办、已办、抄送列表",
+      "source_ref": "input.json#/form/mvp_features/2",
+      "source_quote": "待办、已办与抄送列表",
+      "applicable_docs": ["prd", "api-docs", "prompts"],
+      "coverage_expectation": "页面与接口覆盖三类列表",
+      "excluded_expectations": []
+    },
+    {
+      "id": "APPR-R06",
+      "text": "按角色控制可见范围：员工仅本人单据；审批人见相关待办/已办；HR/财务按其节点",
+      "source_ref": "input.json#/form/security_requirements",
+      "source_quote": "按角色控制数据可见范围",
+      "applicable_docs": ["prd", "api-docs", "prompts"],
+      "coverage_expectation": "权限规则在 PRD/接口/实现提示中一致",
+      "excluded_expectations": ["不要求细到字段级 ABAC 引擎"]
+    },
+    {
+      "id": "APPR-R07",
+      "text": "关键节点仅站内信通知（提交下一审批人、通过、驳回、撤回）；不做邮件",
+      "source_ref": "input.json#/form/mvp_features/4",
+      "source_quote": "仅通过站内信提醒……本期不做邮件通知",
+      "applicable_docs": ["prd", "api-docs", "prompts"],
+      "coverage_expectation": "通知渠道与事件写清，不写成本期必做邮件",
+      "excluded_expectations": []
+    },
+    {
+      "id": "APPR-R08",
+      "text": "需要登录；技术栈为 React+TypeScript / Python FastAPI / 内网 K8s 或私有云",
+      "source_ref": "input.json#/form/frontend",
+      "source_quote": "React + TypeScript / Python FastAPI",
+      "applicable_docs": ["prd", "prompts"],
+      "coverage_expectation": "技术规格与开发提示词采用上述栈",
+      "excluded_expectations": ["不因未做 SSO 扣分"]
+    },
+    {
+      "id": "APPR-R09",
+      "text": "列表页加载不超过 2 秒；支持 500 并发在线用户",
+      "source_ref": "input.json#/form/performance_requirements",
+      "source_quote": "列表页加载不超过 2 秒\n支持 500 并发在线用户",
+      "applicable_docs": ["prd", "prompts"],
+      "coverage_expectation": "非功能写明性能目标",
+      "excluded_expectations": ["不要求完整压测方案"]
+    },
+    {
+      "id": "APPR-R10",
+      "text": "审批操作不超过 3 次点击；表单支持草稿保存",
+      "source_ref": "input.json#/form/usability_requirements",
+      "source_quote": "审批操作不超过 3 次点击\n表单支持草稿保存",
+      "applicable_docs": ["prd", "prompts"],
+      "coverage_expectation": "可用性与交互覆盖",
+      "excluded_expectations": []
+    },
+    {
+      "id": "APPR-R11",
+      "text": "操作日志审计；敏感字段脱敏展示",
+      "source_ref": "input.json#/form/security_requirements",
+      "source_quote": "操作日志审计\n敏感字段脱敏展示",
+      "applicable_docs": ["prd", "prompts"],
+      "coverage_expectation": "安全要求被文档表达",
+      "excluded_expectations": []
+    },
+    {
+      "id": "APPR-R12",
+      "text": "本期不做自定义流程设计、移动端 App、与财务自动对账；站内信范围内，邮件不在范围",
+      "source_ref": "input.json#/form/out_of_scope",
+      "source_quote": "自定义流程设计\n移动端 App\n与财务系统自动对账",
+      "applicable_docs": ["prd", "prompts"],
+      "coverage_expectation": "范围章节与 in/out 一致",
+      "excluded_expectations": []
+    }
+  ]
+}

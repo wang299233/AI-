@@ -1,0 +1,29 @@
+{
+  "case_id": "copilot-001",
+  "case_version": "v1",
+  "status": "ready_for_judge",
+  "confirmed_at": null,
+  "source_template_id": "ai-copilot",
+  "clarification_policy": "skip",
+  "required_documents": [
+    "prd",
+    "api-docs",
+    "prompts"
+  ],
+  "annotation_version": "v1",
+  "rubric_version": "coverage-v1",
+  "hashes": {
+    "input_sha256": "d9e5b68aab4b85507b40f79c115a8b9864fc5f1ea0359c0617a669b0e7c2bb5d",
+    "requirements_sha256": "024972544f8fd8542568ab4bb19bcd637997086ca413b81409f30f9b28aaa07e",
+    "rubric_sha256": "c5b2754f8c2a378b777776bebb9e0b4ccbc2cc024fe9f3961b4480e9a36d6476"
+  },
+  "files": {
+    "input": "input.json",
+    "requirements": "requirements.json",
+    "rubric": "../../../rubric/coverage-v1.md"
+  },
+  "notes": [
+    "产物就绪后直接 LLM Judge；无需人工阅卷。",
+    "平台使用前端评测冻结按钮回填 form。"
+  ]
+}

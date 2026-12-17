@@ -1,0 +1,21 @@
+# 模型名称在环境变量中选择，这里维护上下文窗口、输出上限和分词配置。
+models:
+  deepseek-v4-flash:
+    provider: openai_compatible
+    context_window: 1000000
+    max_output_tokens: 384000
+    encoding: cl100k_base
+
+  deepseek-chat:
+    alias_of: deepseek-v4-flash
+
+  claude-3-5-sonnet-20241022:
+    provider: anthropic
+    context_window: 200000
+    max_output_tokens: 8192
+    encoding: cl100k_base
+
+  default:
+    context_window: 60000
+    max_output_tokens: 8192
+    encoding: cl100k_base

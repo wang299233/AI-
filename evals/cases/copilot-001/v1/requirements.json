@@ -1,0 +1,116 @@
+{
+  "case_id": "copilot-001",
+  "case_version": "v1",
+  "status": "ready_for_judge",
+  "rubric_ref": "evals/rubric/coverage-v1.md",
+  "requirements": [
+    {
+      "id": "COPI-R01",
+      "text": "支持当前会话多轮对话；上下文=会话历史+可选文档上下文，合计上限 20000 字符，超限提示不得静默截断当完整上下文",
+      "source_ref": "input.json#/form/mvp_features/0",
+      "source_quote": "上限 20000 字符，超限时提示用户删减，不得静默截断",
+      "applicable_docs": ["prd", "api-docs", "prompts"],
+      "coverage_expectation": "上下文范围与上限、超限行为一致",
+      "excluded_expectations": []
+    },
+    {
+      "id": "COPI-R02",
+      "text": "可粘贴文本或上传 txt/md/pdf（≤2MB）作为文档上下文；超类型/大小阻止上传",
+      "source_ref": "input.json#/form/mvp_features/1",
+      "source_quote": "上传 txt/md/pdf（单文件≤2MB）……超出类型或大小时阻止上传",
+      "applicable_docs": ["prd", "api-docs", "prompts"],
+      "coverage_expectation": "上传约束写清",
+      "excluded_expectations": ["不要求图片/音视频上传"]
+    },
+    {
+      "id": "COPI-R03",
+      "text": "快捷指令至少包含总结、润色、列提纲",
+      "source_ref": "input.json#/form/mvp_features/2",
+      "source_quote": "总结、润色、列提纲",
+      "applicable_docs": ["prd", "prompts"],
+      "coverage_expectation": "三个指令被列出",
+      "excluded_expectations": []
+    },
+    {
+      "id": "COPI-R04",
+      "text": "按会话保存历史；登录用户数据隔离；可回看与继续",
+      "source_ref": "input.json#/form/mvp_features/3",
+      "source_quote": "按会话保存历史，登录用户之间数据隔离",
+      "applicable_docs": ["prd", "api-docs", "prompts"],
+      "coverage_expectation": "会话持久化与隔离一致",
+      "excluded_expectations": ["不要求团队共享会话（v2）"]
+    },
+    {
+      "id": "COPI-R05",
+      "text": "流式输出且可停止；停止后保留已输出内容为助手消息并标记已停止",
+      "source_ref": "input.json#/form/mvp_features/4",
+      "source_quote": "停止后：已输出内容保留为一条助手消息并标记为已停止",
+      "applicable_docs": ["prd", "api-docs", "prompts"],
+      "coverage_expectation": "停止行为不可写成丢弃已生成内容",
+      "excluded_expectations": []
+    },
+    {
+      "id": "COPI-R06",
+      "text": "生成失败可一键重试，复用同一用户消息与上下文",
+      "source_ref": "input.json#/form/mvp_features/4",
+      "source_quote": "一键重试，重试复用同一用户消息与上下文",
+      "applicable_docs": ["prd", "prompts"],
+      "coverage_expectation": "重试语义写清",
+      "excluded_expectations": []
+    },
+    {
+      "id": "COPI-R07",
+      "text": "API Key 仅服务端保管；前端不得暴露；声明不用于模型训练",
+      "source_ref": "input.json#/form/security_requirements",
+      "source_quote": "API Key 服务端保管，前端不得暴露",
+      "applicable_docs": ["prd", "api-docs", "prompts"],
+      "coverage_expectation": "密钥与隐私声明一致",
+      "excluded_expectations": []
+    },
+    {
+      "id": "COPI-R08",
+      "text": "技术栈：React+TypeScript / Python FastAPI+LangChain / Docker；需要登录与数据库",
+      "source_ref": "input.json#/form/backend",
+      "source_quote": "Python FastAPI + LangChain",
+      "applicable_docs": ["prd", "prompts"],
+      "coverage_expectation": "主栈一致",
+      "excluded_expectations": ["不因未做企业 SSO 扣分"]
+    },
+    {
+      "id": "COPI-R09",
+      "text": "首 token 延迟不超过 3 秒；长回答支持流式",
+      "source_ref": "input.json#/form/performance_requirements",
+      "source_quote": "首 token 延迟不超过 3 秒\n长回答支持流式",
+      "applicable_docs": ["prd", "prompts"],
+      "coverage_expectation": "性能目标写明",
+      "excluded_expectations": []
+    },
+    {
+      "id": "COPI-R10",
+      "text": "记录 token 用量与超时重试（LLM 调用侧）",
+      "source_ref": "input.json#/form/llm_usage",
+      "source_quote": "需记录 token 用量与超时重试",
+      "applicable_docs": ["prd", "api-docs", "prompts"],
+      "coverage_expectation": "用量与超时策略被提及",
+      "excluded_expectations": []
+    },
+    {
+      "id": "COPI-R11",
+      "text": "Enter 发送、Shift+Enter 换行；支持 Markdown 渲染回复",
+      "source_ref": "input.json#/form/interaction_notes",
+      "source_quote": "Enter 发送，Shift+Enter 换行\n支持 Markdown 渲染回复",
+      "applicable_docs": ["prd", "prompts"],
+      "coverage_expectation": "交互约定写明",
+      "excluded_expectations": []
+    },
+    {
+      "id": "COPI-R12",
+      "text": "不做代码执行沙箱、多 Agent 编排、企业 SSO",
+      "source_ref": "input.json#/form/out_of_scope",
+      "source_quote": "代码执行沙箱\n多 Agent 编排\n企业 SSO",
+      "applicable_docs": ["prd", "prompts"],
+      "coverage_expectation": "out of scope 不被写成 MVP",
+      "excluded_expectations": []
+    }
+  ]
+}

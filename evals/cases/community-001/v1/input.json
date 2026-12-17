@@ -1,0 +1,86 @@
+{
+  "case_id": "community-001",
+  "case_version": "v1",
+  "source_template_id": "content-community",
+  "source_template_label": "内容社区",
+  "clarification_policy": "skip",
+  "status": "ready_for_judge",
+  "freeze_notes": [
+    "注册方式冻结为仅邮箱；后端冻结为 Node.js；图片与评论层级规则已写死。"
+  ],
+  "frozen_decisions": {
+    "auth_method": "邮箱注册登录",
+    "backend": "Node.js",
+    "max_images_per_post": 9,
+    "image_types": ["jpeg", "png", "webp"],
+    "image_max_size_mb": 5,
+    "feed_order": "时间倒序",
+    "comment_depth": 1,
+    "guest_policy": "可浏览不可互动"
+  },
+  "form": {
+    "product_name": "内容社区",
+    "product_goal": "为兴趣用户提供轻量社区，支持发帖、评论与发现优质内容。",
+    "target_users": "18-35 岁兴趣爱好者\n内容创作者\n社区运营",
+    "platform": "网页应用（Web App）",
+    "mvp_features": [
+      {
+        "name": "用户注册登录",
+        "description": "仅支持邮箱注册与登录（不支持手机号注册）；支持基础个人资料（昵称、头像）。未登录用户可浏览信息流与帖子详情，不可发帖、评论、点赞。",
+        "user_value": "建立用户身份与关系链"
+      },
+      {
+        "name": "发帖",
+        "description": "支持图文帖子：标题+正文+最多 9 张图；图片类型限 jpeg/png/webp，单张不超过 5MB；超出数量或大小时前端阻止提交并提示，不得静默丢图。",
+        "user_value": "核心 UGC 能力"
+      },
+      {
+        "name": "信息流",
+        "description": "首页按时间倒序展示内容；提供「关注」与「推荐」两个 Tab，推荐流本期简化为全站时间倒序（不做个性化算法）。",
+        "user_value": "持续消费内容"
+      },
+      {
+        "name": "评论与点赞",
+        "description": "帖子下可评论；回复仅支持一层（楼中楼一层，不可再嵌套更深）；已登录用户可点赞/取消点赞；双击帖子触发点赞动画反馈。",
+        "user_value": "促进互动"
+      },
+      {
+        "name": "话题标签",
+        "description": "发帖可选话题标签；可按话题聚合浏览帖子列表。",
+        "user_value": "帮助发现同好"
+      }
+    ],
+    "v2_features": "私信\n收藏\n内容审核后台\n推荐算法",
+    "ui_pages": [
+      {
+        "name": "首页信息流",
+        "modules": "帖子卡片,话题入口,发布按钮,关注与推荐Tab",
+        "notes": "主浏览页"
+      },
+      {
+        "name": "帖子详情",
+        "modules": "正文,图片,评论列表,互动按钮",
+        "notes": "阅读与互动"
+      },
+      {
+        "name": "发布页",
+        "modules": "标题,正文,图片上传,话题选择",
+        "notes": "创建内容"
+      }
+    ],
+    "interaction_notes": "双击点赞动画反馈\n评论支持楼中楼一层回复，不可继续嵌套\n未登录点击互动入口引导登录\n发布流程不超过 4 步",
+    "design_theme": "明亮轻快",
+    "responsive": "需要",
+    "auth": "需要登录",
+    "database": "需要数据库",
+    "frontend": "React + TypeScript",
+    "backend": "Node.js",
+    "deployment": "云服务器 + 对象存储",
+    "llm_usage": "本期不使用 LLM，可选敏感词过滤服务",
+    "security_requirements": "图片上传类型与大小限制（jpeg/png/webp，单张≤5MB，每帖≤9张）\n基础 XSS 防护\n举报入口",
+    "performance_requirements": "首屏信息流 1.5 秒内可交互\n图片懒加载",
+    "usability_requirements": "发布流程不超过 4 步\n未登录可浏览不可互动",
+    "in_scope": "邮箱注册登录\n发帖评论点赞（一层回复）\n话题浏览\n游客只读",
+    "out_of_scope": "直播\n电商带货\n复杂推荐算法\n手机号注册\n私信"
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "case_id": "copywriter-001",
+  "case_version": "v1",
+  "status": "draft_pending_human_confirm",
+  "rubric_ref": "evals/rubric/coverage-v1.md",
+  "notes": [
+    "本清单是评测分母，禁止写入平台或喂给生成链路。",
+    "applicable_docs 使用平台文档类型 id：prd / api-docs / prompts。",
+    "复制按钮不要求独立后端 API（见 COPY-R07 excluded）。"
+  ],
+  "requirements": [
+    {
+      "id": "COPY-R01",
+      "text": "每次成功生成恰好返回 3 条文案，且彼此不同",
+      "source_ref": "input.json#/form/mvp_features/3",
+      "source_quote": "一次成功返回恰好 3 条彼此不同的文案",
+      "applicable_docs": ["prd", "api-docs", "prompts"],
+      "coverage_expectation": "三份文档均表达成功结果为 3 条；接口定义约束返回数量；提示词要求一次产出 3 条且避免重复",
+      "excluded_expectations": ["不要求三条文案有固定文案内容或固定题材措辞"]
+    },
+    {
+      "id": "COPY-R02",
+      "text": "场景分类为 7 个固定标签且单选：新品上市、节日促销、日常种草、客户见证、品牌故事、活动预告、售后关怀",
+      "source_ref": "input.json#/form/mvp_features/0",
+      "source_quote": "提供 7 个预设场景标签供用户单选，固定为：新品上市、节日促销、日常种草、客户见证、品牌故事、活动预告、售后关怀",
+      "applicable_docs": ["prd", "prompts"],
+      "coverage_expectation": "PRD 列出 7 个场景且说明单选；提示词或产品说明不得改成其他场景集合或改为多选",
+      "excluded_expectations": ["不要求接口为每个场景提供独立 endpoint"]
+    },
+    {
+      "id": "COPY-R03",
+      "text": "场景自由描述最多 200 字；按 Unicode 码点计数；超限前端阻止提交并提示，不得静默截断提交",
+      "source_ref": "input.json#/form/mvp_features/1",
+      "source_quote": "最多 200 字……超过 200 字时前端阻止提交并提示……不得截断后静默提交",
+      "applicable_docs": ["prd", "api-docs", "prompts"],
+      "coverage_expectation": "PRD 写明上限、计数口径与超限行为；接口若接收描述则说明长度约束；提示词/实现说明不与「静默截断」矛盾",
+      "excluded_expectations": ["不要求后端必须用与前端完全相同的语言 API 计数，但文档口径须一致为 Unicode 码点"]
+    },
+    {
+      "id": "COPY-R04",
+      "text": "风格单选固定 6 档：专业稳重、亲切口语、活泼种草、简洁有力、故事感、促销感",
+      "source_ref": "input.json#/form/mvp_features/2",
+      "source_quote": "风格单选，固定 6 档：专业稳重、亲切口语、活泼种草、简洁有力、故事感、促销感",
+      "applicable_docs": ["prd", "prompts"],
+      "coverage_expectation": "PRD 与提示词侧体现这 6 种风格及单选；不得擅自增减风格集合",
+      "excluded_expectations": ["不要求风格值在接口中用特定枚举命名风格（如 en_us code），但业务含义须对应"]
+    },
+    {
+      "id": "COPY-R05",
+      "text": "字数区间单选固定 4 档：短 50-80、中 81-120、长 121-160、加长 161-200（字，Unicode 码点）；生成结果应落在所选区间",
+      "source_ref": "input.json#/form/mvp_features/2",
+      "source_quote": "字数区间单选，固定 4 档：短 50-80 字、中 81-120 字、长 121-160 字、加长 161-200 字",
+      "applicable_docs": ["prd", "api-docs", "prompts"],
+      "coverage_expectation": "三份文档表达四档区间；生成约束与结果长度目标一致；计数口径与场景描述一致",
+      "excluded_expectations": ["不要求模型 100% 字数绝对落档的工程保证细节，但需求与提示须写明目标区间"]
+    },
+    {
+      "id": "COPY-R06",
+      "text": "「换一批」保留原场景、描述、风格、字数条件，重新生成恰好 3 条文案",
+      "source_ref": "input.json#/form/mvp_features/5",
+      "source_quote": "保留原场景、描述、风格、字数条件，重新生成恰好 3 条文案",
+      "applicable_docs": ["prd", "api-docs", "prompts"],
+      "coverage_expectation": "PRD 说明换一批不重置条件；接口或交互说明支持带同一条件再次生成；提示词流程不要求用户重填条件",
+      "excluded_expectations": ["不要求换一批必须使用与首次生成不同的 temperature 等模型参数写法"]
+    },
+    {
+      "id": "COPY-R07",
+      "text": "每条文案提供一键复制，复制成功后显示成功提示",
+      "source_ref": "input.json#/form/mvp_features/4",
+      "source_quote": "每条文案提供复制按钮；复制成功后显示成功提示",
+      "applicable_docs": ["prd", "prompts"],
+      "coverage_expectation": "PRD/提示词描述结果页复制按钮与成功反馈",
+      "excluded_expectations": ["不要求复制功能有独立后端 API"]
+    },
+    {
+      "id": "COPY-R08",
+      "text": "主流程为单页应用：输入页与结果页两个视图切换；返回修改条件时保留原输入",
+      "source_ref": "input.json#/form/interaction_notes",
+      "source_quote": "通过输入页和结果页两个视图切换……返回修改条件时保留原输入内容",
+      "applicable_docs": ["prd", "prompts"],
+      "coverage_expectation": "页面与交互说明覆盖两视图及回改保留输入",
+      "excluded_expectations": ["不要求使用特定路由库或 URL 结构"]
+    },
+    {
+      "id": "COPY-R09",
+      "text": "不需要用户登录；本期无用户账号体系",
+      "source_ref": "input.json#/form/auth",
+      "source_quote": "不需要登录",
+      "applicable_docs": ["prd", "api-docs", "prompts"],
+      "coverage_expectation": "范围与技术方案明确无登录；接口不引入强制鉴权用户会话作为 MVP 前提",
+      "excluded_expectations": ["不因未做 SSO/OAuth 扣分"]
+    },
+    {
+      "id": "COPY-R10",
+      "text": "不需要业务数据库；本期不持久化用户历史与收藏",
+      "source_ref": "input.json#/form/database",
+      "source_quote": "不需要数据库",
+      "applicable_docs": ["prd", "api-docs", "prompts"],
+      "coverage_expectation": "技术方案与范围写明无业务库；历史/收藏属 out of scope，不得写成 MVP 必做持久化",
+      "excluded_expectations": ["不禁止 Serverless 平台自带的临时日志；但不要求业务 DB"]
+    },
+    {
+      "id": "COPY-R11",
+      "text": "LLM API Key 仅存储在服务端环境变量，前端不得暴露密钥",
+      "source_ref": "input.json#/form/security_requirements",
+      "source_quote": "API Key 仅存储在服务端环境变量中，前端不得暴露密钥",
+      "applicable_docs": ["prd", "api-docs", "prompts"],
+      "coverage_expectation": "安全与接口/实现说明一致：密钥只在服务端",
+      "excluded_expectations": ["不要求具体云厂商 Secret Manager 产品名"]
+    },
+    {
+      "id": "COPY-R12",
+      "text": "技术栈约束：前端 React + TypeScript；后端 Serverless Function；部署 Vercel + Serverless Function",
+      "source_ref": "input.json#/form/frontend",
+      "source_quote": "React + TypeScript / Serverless Function / Vercel + Serverless Function",
+      "applicable_docs": ["prd", "prompts"],
+      "coverage_expectation": "PRD 技术规格与开发提示词采用上述栈，不改成另一套未确认的主栈",
+      "excluded_expectations": ["不追溯要求兼容 Python 审计变体；那是未来另建 case_version 的事"]
+    },
+    {
+      "id": "COPY-R13",
+      "text": "页面首次加载不超过 2 秒；AI 文案生成响应不超过 10 秒",
+      "source_ref": "input.json#/form/performance_requirements",
+      "source_quote": "页面首次加载时间不超过 2 秒；AI 文案生成响应时间不超过 10 秒",
+      "applicable_docs": ["prd", "prompts"],
+      "coverage_expectation": "非功能需求中写明这两条性能目标",
+      "excluded_expectations": ["不要求文档给出完整压测方案"]
+    },
+    {
+      "id": "COPY-R14",
+      "text": "表单校验提供实时反馈；生成失败时保留用户已填写内容",
+      "source_ref": "input.json#/form/usability_requirements",
+      "source_quote": "表单校验需提供实时反馈；生成失败时保留用户已填写内容",
+      "applicable_docs": ["prd", "prompts"],
+      "coverage_expectation": "可用性与交互说明覆盖实时校验与失败保输入",
+      "excluded_expectations": ["不要求特定 toast 文案措辞一字不差"]
+    },
+    {
+      "id": "COPY-R15",
+      "text": "MVP 范围内含：单页 Web、输入/结果视图、生成 3 条与复制换一批、7/6/4 选项与 200 字限制；登录注册、历史收藏、后台、原生 App、SSO 不在范围",
+      "source_ref": "input.json#/form/in_scope",
+      "source_quote": "in_scope / out_of_scope 所列条目",
+      "applicable_docs": ["prd", "prompts"],
+      "coverage_expectation": "项目范围章节与 in/out 清单一致，不把 out_of_scope 写成 MVP 必做",
+      "excluded_expectations": ["不因文档未实现 v2_features 扣分"]
+    },
+    {
+      "id": "COPY-R16",
+      "text": "前端做输入长度限制与基础 XSS 防护",
+      "source_ref": "input.json#/form/security_requirements",
+      "source_quote": "前端做输入长度限制与基础 XSS 防护",
+      "applicable_docs": ["prd", "prompts"],
+      "coverage_expectation": "安全或前端实现说明提到长度限制与基础 XSS 防护",
+      "excluded_expectations": ["不要求完整安全审计清单或 CSP 细则"]
+    }
+  ]
+}

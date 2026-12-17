@@ -1,0 +1,26 @@
+{
+  "case_id": "copywriter-001",
+  "case_version": "v1",
+  "status": "confirmed",
+  "confirmed_at": null,
+  "confirmed_by": null,
+  "source_template_id": "friend-circle-copywriter",
+  "clarification_policy": "skip",
+  "required_documents": ["prd", "api-docs", "prompts"],
+  "annotation_version": "v1",
+  "rubric_version": "coverage-v1",
+  "hashes": {
+    "input_sha256": "2a60d09f4415a38664db4e9ae99f14c2ab315dd5bed330135fcf84049b0b356e",
+    "requirements_sha256": "69da5f3e5fdb48f37dda0caeffc69bcc2877c6a7507273814d9eec3c354c32b9",
+    "rubric_sha256": "c5b2754f8c2a378b777776bebb9e0b4ccbc2cc024fe9f3961b4480e9a36d6476"
+  },
+  "files": {
+    "input": "input.json",
+    "requirements": "requirements.json",
+    "rubric": "../../../rubric/coverage-v1.md"
+  },
+  "notes": [
+    "人工确认 input 与 requirements 后：更新 status=confirmed、confirmed_at、confirmed_by，并重算 hashes。",
+    "平台填表只使用 input.json 的 form；requirements.json 禁止上传或粘贴进生成流程。"
+  ]
+}
